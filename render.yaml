@@ -1,0 +1,27 @@
+# Render Blueprint: one free web service and one free Postgres database.
+services:
+  - type: web
+    name: pesaplan
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_SCHEMA
+        value: pesaplan
+      - key: DATABASE_URL
+        fromDatabase:
+          name: portfolio-db
+          property: connectionString
+
+databases:
+  - name: portfolio-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"

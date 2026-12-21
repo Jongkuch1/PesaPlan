@@ -16,6 +16,12 @@ export function getPool() {
       ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
       max: 5,
     });
+    // Optional: keep this app's tables in their own schema, so several apps can share one database.
+    const schema = process.env.DB_SCHEMA;
+    if (schema) {
+      if (!/^[a-z_][a-z0-9_]*$/.test(schema)) throw new Error('DB_SCHEMA must be a simple lowercase name');
+      pool.on('connect', (client) => client.query(`CREATE SCHEMA IF NOT EXISTS ${schema}; SET search_path TO ${schema}`));
+    }
   }
   return pool;
 }
