@@ -2,7 +2,7 @@
 
 **A budget tracker for mobile-money users in East Africa.** Record money in and money out (MTN MoMo, Airtel Money, M-Pesa, cash or bank), set monthly budgets per category, and see where your money goes on a clear dashboard.
 
-**Live app:** https://pesaplan.onrender.com · click **Try the demo** to explore a sample account without signing up.
+**Live app:** https://pesaplan-8icu.onrender.com · click **Try the demo** to explore a sample account without signing up.
 
 > The app runs on Render's free plan, so the first visit after a quiet spell can take about a minute while the server wakes up.
 
