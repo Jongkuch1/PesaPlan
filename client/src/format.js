@@ -9,8 +9,12 @@ export function compact(amount) {
   return Number(amount || 0).toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 }
 
-export const thisMonth = () => new Date().toISOString().slice(0, 7);
-export const today = () => new Date().toISOString().slice(0, 10);
+// The date on the user's own clock. toISOString() would give the UTC date, which is still yesterday (or last year) just after midnight in Kigali.
+export const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+export const thisMonth = () => today().slice(0, 7);
 
 export function shiftMonth(month, delta) {
   const [y, m] = month.split('-').map(Number);
